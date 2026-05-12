@@ -17293,7 +17293,7 @@ function _setConn(ok){
 }
 
 /* ── Enviar mensagem ── */
-async function pcChatSend(){
+window.pcChatSend = async function pcChatSend(){
   const ta = document.getElementById('pc-chat-textarea');
   const texto = (ta?.value||'').trim();
   if(!texto && !_pendingFile) return;
@@ -17362,7 +17362,7 @@ async function _uploadFile(file){
 
 /* ── Indicador de digitação ── */
 let _typingUsers = {};
-function pcChatTyping(){
+window.pcChatTyping = function pcChatTyping(){
   const now = Date.now();
   if(now - _lastTyping < 2000) return;
   _lastTyping = now;
